@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from .models import Producto
 from django.db.models import F
+from django.db.models import F, ExpressionWrapper, DecimalField 
 from django.db import connection
 
 def index(request):
@@ -26,7 +27,12 @@ def lista_productos(request):
     productos_defer = Producto.objects.defer('disponible')
 
     # 7. Anotaciones
-    productos_anotados = Producto.objects.annotate(precio_con_impuesto=F('precio') * 1.16)
+    productos_anotados = Producto.objects.annotate(
+        precio_con_impuesto=ExpressionWrapper(
+            F('precio') * 1.16,
+            output_field=DecimalField(max_digits=10, decimal_places=2)
+        )
+    )
 
     # 8. Raw con parámetros
     valor_limite = 150

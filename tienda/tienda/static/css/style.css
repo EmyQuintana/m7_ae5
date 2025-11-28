@@ -2,13 +2,18 @@
 /* Osmo UI: https://slater.app/10324/23333.css
  */
 .nav-link {
-  color: var(--color-white) !important;
+color: black !important; 
+  font-weight: bold; /
 }
 
- :root {
+:root {
+  /* Cambio a Amarillo Banana */
+  --color-banana: #FFE135; 
+  --color-banana-dark: #E6C300; /* Un poco más oscuro para bordes o hover */
+  --color-primary: var(--color-banana);
+  
   --color-light: var(--color-neutral-200);
   --color-dark: var(--color-neutral-800);
-  --color-primary: #ff4c24;
   --color-neutral-100: #ffffff;
   --color-neutral-200: #efeeec;
   --color-neutral-300: #e3e1de;
@@ -20,16 +25,10 @@
   --color-neutral-900: #000000;
   --color-white: var(--color-neutral-100);
   --color-black: var(--color-neutral-900);
-  --color-error: var(--color-primary);
-  --color-success: #0ba954; 
+
   --cubic-default: cubic-bezier(0.65, 0.05, 0, 1);
   --duration-default: 0.735s;
-  --animation-default: var(--duration-default) var(--cubic-default);
-  --gap: 2em;
-  --section-padding: calc(3.5em + (var(--gap) * 2));
-  --container-padding: 2em;
-  --header-height: calc(1.5em + (var(--gap) * 2));
-  --footer-height: calc(2.785em + (var(--gap) * 2));
+  --gap: 2em
 }
 
 @font-face {
@@ -40,15 +39,27 @@
   font-display: swap;
 }
 
+.flex-grow-content {
+  flex: 1;
+}
+
+.bg-banana {
+  background-color: var(--color-banana) !important;
+  color: var(--color-neutral-900) !important; /* Texto oscuro para contraste */
+}
 
 body {
+ body {
   background-color: var(--color-neutral-300);
   color: var(--color-dark);
-  font-size: var(--size-font);
   font-family: Arial, sans-serif;
-  cursor: url("https://cdn.prod.website-files.com/6708f85ff3d3cba6aff436fb/671251b239d7aeb290a31ac5_cursor-default%402x.svg")
-  2 0,
-  auto;
+  
+  /* Flexbox para empujar el footer */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+}
 }
 
 a,

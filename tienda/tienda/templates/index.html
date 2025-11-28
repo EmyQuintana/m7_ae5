@@ -3,28 +3,24 @@
 {% block content %}
 
     <div class="mt-4 p-5 bg-dark text-white rounded">
-    <h1>Bienvenido a nuestra página de Productos</h1>
-    <p>Encuentra los mejores productos para cualquier ocasión.</p>
+        <h1>Bienvenido a nuestra página de Productos</h1>
+        <p>Encuentra los mejores productos para cualquier ocasión.</p>
     </div>
 
-
-    <div class="text-center">
-
-<section class="cloneable">
-  <div class="button-row">
-    <a data-cursor="Atrévete!" href="{% url 'productos' %}" class="button">
-      <p class="button-text">CATÁLOGO ONLINE</p>
-      <div class="button-bg"></div>
-    </a>
-    <a data-cursor="SUCURSALES" href="https://maps.app.goo.gl/yqD1tvuU2TkmyUKY9" target="_blank" class="button secondary">
-      <p class="button-text">VISITA NUESTRAS TIENDAS</p>
-      <div class="button-bg"></div>
-    </a>
-  </div>
-
-</section>
-
-
+    <div class="text-center mt-5"> <section class="cloneable">
+          <div class="button-row">
+            <a data-cursor="Atrévete!" href="{% url 'productos' %}" class="button">
+              <p class="button-text">CATÁLOGO ONLINE</p>
+              <div class="button-bg"></div>
+            </a>
+            
+            <a data-cursor="SANTIAGO" href="https://www.google.com/maps/place/Santiago,+Regi%C3%B3n+Metropolitana" target="_blank" class="button secondary">
+              <p class="button-text">VISITA NUESTRAS TIENDAS</p>
+              <div class="button-bg"></div>
+            </a>
+            
+          </div>
+        </section>
     </div>
 
 {% endblock %}
